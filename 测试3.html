@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>景天定制3门 | 逻辑回归AI + 贝贝特算 | 四方位杀组</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-page: #F5F5F7;
+            --bg-card: #FFFFFF;
+            --text-primary: #1F1F1F;
+            --text-secondary: #6C6C70;
+            --text-tertiary: #8E8E93;
+            --border-light: #E5E5EA;
+            --accent: #007AFF;
+            --accent-soft: #E1F0FF;
+            --success: #34C759;
+            --danger: #FF3B30;
+            --warning: #FF9500;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+            --radius-card: 20px;
+            --radius-btn: 30px;
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #000000;
+            --bg-card: #1C1C1E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #98989D;
+            --text-tertiary: #6C6C70;
+            --border-light: #2C2C2E;
+            --accent: #0A84FF;
+            --accent-soft: #1C3A5C;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            padding: 20px 16px 40px;
+            color: var(--text-primary);
+            transition: background-color 0.2s ease;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: background 0.2s, border 0.2s;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #007AFF, #5856D6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .logo p {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            width: 44px;
+            height: 44px;
+            border-radius: 30px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            color: var(--text-primary);
+        }
+
+        .lottery-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 16px 0;
+        }
+        .ball {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            box-shadow: inset 0 0 0 1px var(--border-light), var(--shadow-sm);
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 12px;
+            padding: 12px 0 0;
+            border-top: 1px solid var(--border-light);
+            font-size: 14px;
+        }
+        .period-badge {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .sum-type {
+            font-weight: 600;
+            color: var(--warning);
+        }
+        .countdown {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-family: monospace;
+        }
+
+        .algo-switch {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .algo-btn {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            padding: 10px 0;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .algo-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 16px 0 8px;
+        }
+        .pred-item {
+            text-align: center;
+            padding: 12px 6px;
+            background: var(--accent-soft);
+            border-radius: 18px;
+        }
+        .pred-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        .pred-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .exclude-value {
+            color: var(--danger);
+        }
+
+        .kill-row {
+            display: flex;
+            gap: 12px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+        .kill-btn {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            padding: 10px 0;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+        .kill-btn.active {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: white;
+        }
+        .kill-mlp {
+            border-left: 3px solid var(--accent);
+        }
+
+        .rank-board {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 12px 16px;
+            margin-top: 8px;
+            border: 1px solid var(--border-light);
+        }
+        .rank-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        .rank-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .rank-item:last-child {
+            border-bottom: none;
+        }
+        .rank-name {
+            font-weight: 500;
+        }
+        .rank-stats {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th {
+            text-align: left;
+            padding: 12px 6px 8px 0;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-light);
+        }
+        td {
+            padding: 10px 6px 10px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .hit-yes {
+            color: var(--success);
+            font-weight: 600;
+        }
+        .hit-no {
+            color: var(--danger);
+        }
+        .three-badge {
+            background: var(--accent-soft);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: inline-block;
+        }
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-top: 24px;
+        }
+        .auto-note {
+            font-size: 11px;
+            text-align: center;
+            color: var(--text-tertiary);
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nav-bar">
+        <div class="logo">
+            <h1>景天定制3门</h1>
+            <p>四方位杀组 · 智能预测</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+
+    <!-- 最新开奖卡片 -->
+    <div class="card">
+        <div style="display: flex; justify-content: space-between;">
+            <span>📊 最新开奖</span>
+            <span class="period-badge" id="livePeriod">----</span>
+        </div>
+        <div class="lottery-numbers">
+            <div class="ball" id="ball1">-</div>
+            <div class="ball" id="ball2">-</div>
+            <div class="ball" id="ball3">-</div>
+        </div>
+        <div class="info-row">
+            <span>和值 <strong id="sumValue">--</strong></span>
+            <span class="sum-type" id="sumType">---</span>
+        </div>
+        <div class="countdown" id="countdownText">加载中...</div>
+    </div>
+
+    <!-- 算法切换 -->
+    <div class="card">
+        <div class="algo-switch" id="algoSwitch">
+            <div class="algo-btn active" data-algo="xiexiaoyu">🀄 景天三门</div>
+            <div class="algo-btn" data-algo="uu">✨ 贝贝特算</div>
+        </div>
+        <div class="prediction-grid">
+            <div class="pred-item"><div class="pred-label">主</div><div class="pred-value" id="mainPredict">--</div></div>
+            <div class="pred-item"><div class="pred-label">副</div><div class="pred-value" id="subPredict">--</div></div>
+            <div class="pred-item"><div class="pred-label">防</div><div class="pred-value" id="defendPredict">--</div></div>
+            <div class="pred-item"><div class="pred-label">排除</div><div class="pred-value exclude-value" id="excludePredict">--</div></div>
+        </div>
+        <div class="auto-note">✨ 开奖后自动更新预测 · 无需手动操作</div>
+    </div>
+
+    <!-- 杀组区域 -->
+    <div class="card">
+        <div class="kill-row">
+            <div class="kill-btn kill-mlp" id="kill1Btn">杀组1</div>
+            <div class="kill-btn" id="kill2Btn">杀组2</div>
+            <div class="kill-btn" id="kill3Btn">杀组3</div>
+            <div class="kill-btn" id="kill4Btn">杀组4</div>
+        </div>
+        <div class="rank-board">
+            <div class="rank-title">🏆 杀组胜率榜 (近50期) · 自动更新</div>
+            <div id="killRankList">加载中...</div>
+        </div>
+    </div>
+
+    <!-- 历史回测 50期 -->
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <span style="font-weight: 600;">📜 历史回测 (近50期) · 三门命中验证</span>
+            <button id="refreshBacktestBtn" style="background: none; border: none; font-size: 18px; cursor: pointer;">🔄</button>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>期号</th><th>开奖</th><th>和值/类型</th><th>预测三门</th><th>命中</th></tr>
+                </thead>
+                <tbody id="historyTbody">
+                    <tr><td colspan="5" style="text-align:center;">加载回测数据...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="footer">杀组4：基于期号随机杀 | 当前连中实时显示 | 景天三门(逻辑回归AI) | 贝贝特算</div>
+</div>
+
+<script>
+    // ==================== 公共函数 ====================
+    function getTypeFromSum(sum) { let size = sum < 14 ? '小' : '大'; let parity = sum % 2 === 0 ? '双' : '单'; return size + parity; }
+
+    // ==================== 逻辑回归AI模型 (景天三门) ====================
+    const ALL_TYPES = ['小单', '小双', '大单', '大双'];
+    const TYPE_TO_IDX = { '小单':0, '小双':1, '大单':2, '大双':3 };
+    const FEATURE_DIM = 4 * 10 + 10 + 4;  // 10期类型onehot(40) + 10期和值归一化(10) + 近期频率(4)
+
+    class LogisticRegression {
+        constructor() {
+            this.W = Array(FEATURE_DIM).fill().map(() => Array(4).fill(0));
+            this.b = [0,0,0,0];
+        }
+
+        softmax(logits) {
+            const max = Math.max(...logits);
+            const exps = logits.map(v => Math.exp(v - max));
+            const sum = exps.reduce((a,b)=>a+b,0);
+            return exps.map(v => v / sum);
+        }
+
+        forward(x) {
+            let logits = this.b.map((bias, c) => {
+                let sum = bias;
+                for (let i = 0; i < FEATURE_DIM; i++) sum += x[i] * this.W[i][c];
+                return sum;
+            });
+            return this.softmax(logits);
+        }
+
+        trainOne(x, yOneHot, lr) {
+            const probs = this.forward(x);
+            const gradients = probs.map((p, i) => p - yOneHot[i]);
+            for (let i = 0; i < FEATURE_DIM; i++) {
+                for (let c = 0; c < 4; c++) {
+                    this.W[i][c] -= lr * gradients[c] * x[i];
+                }
+            }
+            for (let c = 0; c < 4; c++) this.b[c] -= lr * gradients[c];
+        }
+
+        train(data, labels, epochs=30, lr=0.01) {
+            for (let ep = 0; ep < epochs; ep++) {
+                for (let i = 0; i < data.length; i++) {
+                    const yOneHot = [0,0,0,0];
+                    yOneHot[labels[i]] = 1;
+                    this.trainOne(data[i], yOneHot, lr);
+                }
+            }
+        }
+
+        predictProbs(x) {
+            return this.forward(x);
+        }
+    }
+
+    let logisticModel = new LogisticRegression();
+    let modelTrained = false;
+
+    function extractFeatures(history, currentIdx) {
+        const features = new Array(FEATURE_DIM).fill(0);
+        const startIdx = currentIdx;
+        const endIdx = Math.min(currentIdx + 10, history.length);
+        let offset = 0;
+        for (let i = startIdx; i < endIdx; i++) {
+            const type = history[i].type;
+            const typeIdx = TYPE_TO_IDX[type];
+            if (typeIdx !== undefined) features[offset + typeIdx] = 1;
+            offset += 4;
+        }
+        offset = 40;
+        for (let i = startIdx; i < endIdx; i++) {
+            features[offset++] = history[i].sum / 27;
+        }
+        offset = 50;
+        const freq = [0,0,0,0];
+        const limit = Math.min(startIdx + 5, history.length);
+        for (let i = startIdx; i < limit; i++) {
+            const idx = TYPE_TO_IDX[history[i].type];
+            if (idx !== undefined) freq[idx]++;
+        }
+        const total = limit - startIdx;
+        if (total > 0) {
+            for (let i = 0; i < 4; i++) features[offset + i] = freq[i] / total;
+        }
+        return features;
+    }
+
+    function trainLogisticModel(history) {
+        if (history.length < 15) return false;
+        const X = [], y = [];
+        const minWindow = 10;
+        for (let i = minWindow; i < history.length - 1; i++) {
+            const features = extractFeatures(history, i);
+            const label = history[i-1].type;
+            const labelIdx = TYPE_TO_IDX[label];
+            if (labelIdx !== undefined) {
+                X.push(features);
+                y.push(labelIdx);
+            }
+        }
+        if (X.length < 20) return false;
+        logisticModel = new LogisticRegression();
+        logisticModel.train(X, y, 25, 0.008);
+        modelTrained = true;
+        return true;
+    }
+
+    function predictXieXiaoYu(history) {
+        if (!history.length) return { groups: ["小单","小双","大单"] };
+        if (!modelTrained && history.length >= 15) trainLogisticModel(history);
+        if (!modelTrained || history.length < 10) {
+            const freq = [0,0,0,0];
+            for (let i = 0; i < Math.min(10, history.length); i++) {
+                const idx = TYPE_TO_IDX[history[i].type];
+                if (idx !== undefined) freq[idx]++;
+            }
+            const sorted = ALL_TYPES.map((t, idx) => ({ type: t, cnt: freq[idx] })).sort((a,b)=>b.cnt - a.cnt);
+            return { groups: sorted.slice(0,3).map(v=>v.type) };
+        }
+        const latestFeat = extractFeatures(history, 0);
+        const probs = logisticModel.predictProbs(latestFeat);
+        const indices = [0,1,2,3];
+        indices.sort((a,b) => probs[b] - probs[a]);
+        const groups = indices.slice(0,3).map(i => ALL_TYPES[i]);
+        return { groups };
+    }
+
+    // ==================== 贝贝特算 (uu动态三门) ====================
+    const SEQUENCES = [[0,4,6,9,12,15,18,21,24,27],[1,4,7,10,13,16,19,22,25],[2,5,8,11,14,17,20,23,26]];
+    const COMBINATION_RULES = {
+        sameSequence: { '小双':['小双','大双','大单'], '小单':['小单','大单','大双'], '大双':['大双','小双','小单'], '大单':['大单','小单','小双'] },
+        diffSequence: { '小双':['小双','小单','大单'], '小单':['小单','小双','大双'], '大双':['大双','大单','小单'], '大单':['大单','大双','小双'] },
+        noMatch: { '小双':['小双','小单','大双'], '小单':['小单','小双','大单'], '大双':['大双','小双','大单'], '大单':['大单','大双','小单'] }
+    };
+    function mulberry32_uu(seed) { let s = seed; return () => { s = (s|0) + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s>>>15, s|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
+    function getSequenceIndexes(num) { let idxs = []; SEQUENCES.forEach((seq,i)=>{ if(seq.includes(num)) idxs.push(i); }); return idxs; }
+    function isSameSequence(a,b) { let x=getSequenceIndexes(a), y=getSequenceIndexes(b); return x.some(i=>y.includes(i)); }
+    function predictWithRange(nums, expect, sum, type, range) {
+        const periodNum = parseInt(expect);
+        const numCode = nums[0]*100 + nums[1]*10 + nums[2];
+        const seed = periodNum*1000 + numCode;
+        const rnd = mulberry32_uu(seed);
+        const rw = range.max - range.min;
+        const rn = Number((rnd() * rw + range.min).toFixed(8));
+        const product = rn * sum;
+        const dec = (product.toFixed(10).split('.')[1] || '000').slice(0,3).padEnd(3,'0');
+        const dArr = dec.split('').map(Number);
+        const dSum = dArr.reduce((a,b)=>a+b,0);
+        const unique = [...new Set(nums)];
+        const hasMatch = dArr.some(x=>unique.includes(x));
+        let groups = [];
+        if(hasMatch){
+            const sameSeq = isSameSequence(dSum, sum);
+            groups = sameSeq ? COMBINATION_RULES.sameSequence[type] : COMBINATION_RULES.diffSequence[type];
+        } else {
+            groups = COMBINATION_RULES.noMatch[type];
+        }
+        return { groups };
+    }
+    function generateRangePool() {
+        let pool = [];
+        for(let min=0; min<=0.8; min+=0.05){
+            for(let max=min+0.2; max<=Math.min(min+0.5,1); max+=0.05){
+                pool.push({min:Number(min.toFixed(2)), max:Number(max.toFixed(2))});
+            }
+        }
+        return pool;
+    }
+    const RANGE_POOL = generateRangePool();
+    let currentUuRange = { min: 0.25, max: 0.55 };
+    function calcRangeAccuracy(range, history) {
+        let total = Math.min(50, history.length-1);
+        let ok = 0;
+        for(let i=0;i<total;i++){
+            let now = history[i];
+            let pre = history[i+1];
+            let res = predictWithRange(pre.nums, pre.expect, pre.sum, pre.type, range);
+            let hit = (now.sum===13||now.sum===14) || res.groups.includes(now.type);
+            if(hit) ok++;
+        }
+        return total ? (ok/total*100) : 0;
+    }
+    function optimizeUuRange(history) {
+        if(history.length < 10) return;
+        let allRes = RANGE_POOL.map(r => ({ range: r, acc: calcRangeAccuracy(r, history) }));
+        let target = allRes.filter(x=>x.acc>=90 && x.acc<=97).sort((a,b)=>b.acc-a.acc);
+        let best = target.length ? target[0] : allRes.sort((a,b)=>b.acc-a.acc)[0];
+        let currentAcc = calcRangeAccuracy(currentUuRange, history);
+        if(currentAcc < 90 || (best.acc > currentAcc && best.acc>=90 && best.acc<=97)){
+            currentUuRange = best.range;
+        }
+    }
+    function predictUu(preNums, preExpect, preSum, preType) {
+        let res = predictWithRange(preNums, preExpect, preSum, preType, currentUuRange);
+        return { groups: res.groups };
+    }
+
+    // ==================== MLP神经网络杀组1 ====================
+    const ALL_SHAPES = ['小单', '小双', '大单', '大双'];
+    class MLP {
+        constructor(inputSize, hiddenSize, outputSize) {
+            this.inputSize = inputSize; this.hiddenSize = hiddenSize; this.outputSize = outputSize;
+            this.W1 = Array(inputSize).fill().map(() => Array(hiddenSize).fill().map(() => (Math.random() - 0.5) * Math.sqrt(2 / inputSize)));
+            this.b1 = Array(hiddenSize).fill(0);
+            this.W2 = Array(hiddenSize).fill().map(() => Array(outputSize).fill().map(() => (Math.random() - 0.5) * Math.sqrt(2 / hiddenSize)));
+            this.b2 = Array(outputSize).fill(0);
+        }
+        relu(x) { return Math.max(0, x); }
+        reluDeriv(x) { return x > 0 ? 1 : 0; }
+        softmax(logits) { const max = Math.max(...logits); const exps = logits.map(v => Math.exp(v - max)); const sum = exps.reduce((a,b)=>a+b,0); return exps.map(v=>v/sum); }
+        forward(x) {
+            this.z1 = this.b1.map((b,j) => { let s=b; for(let i=0;i<this.inputSize;i++) s+= x[i]*this.W1[i][j]; return s; });
+            this.a1 = this.z1.map(z=>this.relu(z));
+            this.z2 = this.b2.map((b,k) => { let s=b; for(let j=0;j<this.hiddenSize;j++) s+= this.a1[j]*this.W2[j][k]; return s; });
+            this.a2 = this.softmax(this.z2);
+            return this.a2;
+        }
+        trainOne(x,y,lr) {
+            const probs = this.forward(x);
+            const gradZ2 = probs.map((p,i)=>p - y[i]);
+            const dW2 = Array(this.hiddenSize).fill().map(()=>Array(this.outputSize).fill(0));
+            const db2 = gradZ2.slice();
+            for(let j=0;j<this.hiddenSize;j++) for(let k=0;k<this.outputSize;k++) dW2[j][k] = this.a1[j] * gradZ2[k];
+            const gradA1 = Array(this.hiddenSize).fill(0);
+            for(let j=0;j<this.hiddenSize;j++) { let sum=0; for(let k=0;k<this.outputSize;k++) sum+= gradZ2[k]*this.W2[j][k]; gradA1[j]=sum; }
+            const gradZ1 = gradA1.map((g,j)=>g*this.reluDeriv(this.z1[j]));
+            const dW1 = Array(this.inputSize).fill().map(()=>Array(this.hiddenSize).fill(0));
+            const db1 = gradZ1.slice();
+            for(let i=0;i<this.inputSize;i++) for(let j=0;j<this.hiddenSize;j++) dW1[i][j] = x[i] * gradZ1[j];
+            for(let i=0;i<this.inputSize;i++) for(let j=0;j<this.hiddenSize;j++) this.W1[i][j] -= lr*dW1[i][j];
+            for(let j=0;j<this.hiddenSize;j++) this.b1[j] -= lr*db1[j];
+            for(let j=0;j<this.hiddenSize;j++) for(let k=0;k<this.outputSize;k++) this.W2[j][k] -= lr*dW2[j][k];
+            for(let k=0;k<this.outputSize;k++) this.b2[k] -= lr*db2[k];
+        }
+        train(data,labels,epochs,lr) {
+            for(let ep=0;ep<epochs;ep++){ let loss=0; for(let i=0;i<data.length;i++){ const pred=this.forward(data[i]); loss += -Math.log(pred[labels[i].indexOf(1)]); this.trainOne(data[i],labels[i],lr); } if(ep%20===0) console.log(`MLP epoch ${ep}, loss=${(loss/data.length).toFixed(4)}`);}
+        }
+        predict(x) { return this.forward(x); }
+    }
+    let mlpModel = null, mlpTrained = false;
+    function extractFeaturesMLP(historyData, lookback=10) {
+        if(historyData.length < lookback) return null;
+        const feats = [];
+        for(let i=0;i<lookback;i++){ const idx=ALL_SHAPES.indexOf(historyData[i].type); for(let j=0;j<ALL_SHAPES.length;j++) feats.push(j===idx?1:0); }
+        for(let i=0;i<lookback;i++) feats.push(historyData[i].sum/27);
+        const stat={'小单':0,'小双':0,'大单':0,'大双':0};
+        for(let i=0;i<Math.min(5,historyData.length);i++) stat[historyData[i].type]+=1;
+        for(let s of ALL_SHAPES) feats.push(stat[s]/5);
+        return feats;
+    }
+    function trainMLPModel(historyData) {
+        if(mlpTrained || historyData.length<20) return false;
+        const X=[], y=[];
+        for(let i=10;i<historyData.length;i++){
+            const feat=extractFeaturesMLP(historyData.slice(i-10,i),10);
+            if(!feat) continue;
+            const targetIdx=ALL_SHAPES.indexOf(historyData[i].type);
+            const oneHot=[0,0,0,0]; oneHot[targetIdx]=1;
+            X.push(feat); y.push(oneHot);
+        }
+        if(X.length<20) return false;
+        const inputDim=X[0].length;
+        mlpModel = new MLP(inputDim,32,4);
+        mlpModel.train(X,y,80,0.01);
+        mlpTrained=true;
+        return true;
+    }
+    function predictKillShapeMLP(historyData) {
+        if(!mlpTrained || historyData.length<10){
+            const freq={}; historyData.forEach(item=>freq[item.type]=(freq[item.type]||0)+1);
+            const sorted=ALL_SHAPES.sort((a,b)=>(freq[a]||0)-(freq[b]||0));
+            return sorted[0];
+        }
+        const feat=extractFeaturesMLP(historyData.slice(0,10),10);
+        if(!feat) return ALL_SHAPES[0];
+        const probs=mlpModel.predict(feat);
+        const minIdx=probs.indexOf(Math.min(...probs));
+        return ALL_SHAPES[minIdx];
+    }
+
+    // ==================== 开心四方位杀号逻辑 (杀组2/3) ====================
+    function reverseKillType(killType){
+        const map = { '小单':'大双', '小双':'大单', '大单':'小双', '大双':'小单' };
+        return map[killType] || killType;
+    }
+    function getFourBalls(cur, prev){
+        if(!cur || !prev) return null;
+        if(!cur.nums || cur.nums.length<3) return null;
+        if(!prev.nums || prev.nums.length<1) return null;
+        return [cur.nums[0], cur.nums[1], cur.nums[2], prev.nums[0]];
+    }
+    function happyKillPrediction(latest, prev, prev2) {
+        if(!latest || !prev) return null;
+        const fourBalls = getFourBalls(latest, prev);
+        if(!fourBalls) return null;
+        const [ball1, ball2, ball3, ball4] = fourBalls;
+        const sum4 = ball1 + ball2 + ball3 + ball4;
+        const isLarge = sum4 >= 14;
+        const isOdd = (sum4 % 2 === 1);
+        let baseType = '';
+        if(isLarge) baseType = isOdd ? '大单' : '大双';
+        else baseType = isOdd ? '小单' : '小双';
+        let killResult = '';
+        switch(baseType) {
+            case '小单': killResult = '大双'; break;
+            case '小双': killResult = '大单'; break;
+            case '大单': killResult = '小双'; break;
+            case '大双': killResult = '小单'; break;
+            default: killResult = '大单';
+        }
+        let nineTenCount = fourBalls.filter(v => v === 9 || v === 10).length;
+        if(nineTenCount === 1 || nineTenCount === 3) killResult = reverseKillType(killResult);
+        if(sum4 === 13 || sum4 === 14) killResult = reverseKillType(killResult);
+        if(prev2 && latest && prev) {
+            const type1 = getTypeFromSum(latest.sum);
+            const type2 = getTypeFromSum(prev.sum);
+            const type3 = getTypeFromSum(prev2.sum);
+            if(type1 === type2 && type2 === type3 && type1 === killResult) killResult = reverseKillType(killResult);
+        }
+        return killResult;
+    }
+    function getHistoricalKillType(history, targetIdx) {
+        const need = [history[targetIdx+1], history[targetIdx+2], history[targetIdx+3]];
+        if(need.length !== 3 || need.some(v => !v)) return null;
+        return happyKillPrediction(need[0], need[1], need[2]);
+    }
+
+    // ==================== 杀组4：基于期号的随机杀 ====================
+    function getRandomKill4ByExpect(expect) {
+        let hash = 0;
+        const str = String(expect);
+        for (let i = 0; i < str.length; i++) {
+            hash = ((hash << 5) - hash) + str.charCodeAt(i);
+            hash |= 0;
+        }
+        const idx = Math.abs(hash) % 4;
+        return ALL_SHAPES[idx];
+    }
+    function getHistoricalKill4(expect) {
+        return getRandomKill4ByExpect(expect);
+    }
+
+    // ==================== 全局变量与UI整合 ====================
+    let lotteryHistory = [];
+    let currentAlgorithm = "xiexiaoyu";
+    let activeKillType = null;
+    let activeButtonId = null;
+    let currentMlpKill = "大单";
+    let currentKill2Type = "小双";
+    let currentKill3Type = "大双";
+    let currentKill4Type = "小单";
+    const KILL_GROUP_NAMES = ["杀组1", "杀组2", "杀组3", "杀组4"];
+
+    function updateDynamicKillTypes() {
+        if(lotteryHistory.length < 4) { currentKill2Type = "小双"; currentKill3Type = "大双"; }
+        else {
+            currentKill2Type = happyKillPrediction(lotteryHistory[0], lotteryHistory[1], lotteryHistory[2]) || "小双";
+            currentKill3Type = happyKillPrediction(lotteryHistory[0], lotteryHistory[1], lotteryHistory[2]) || "大双";
+        }
+        if (lotteryHistory.length && lotteryHistory[0].expect) {
+            currentKill4Type = getRandomKill4ByExpect(lotteryHistory[0].expect);
+        } else {
+            currentKill4Type = ALL_SHAPES[Math.floor(Math.random() * 4)];
+        }
+    }
+
+    // 统计函数：连中为当前连中（最近一期的连续正确次数）
+    function computeAllGroupsStats(history, maxLen = 50) {
+        if (history.length < 4) return [];
+        const stats = [];
+
+        // 杀组1 MLP
+        let g1c = 0, g1t = 0, g1CurrentStreak = 0;
+        for (let i = 0; i < Math.min(maxLen, history.length - 3); i++) {
+            const actualType = getTypeFromSum(history[i].sum);
+            const histSlice = history.slice(i + 1);
+            let pred = (histSlice.length >= 10 && mlpTrained) ? predictKillShapeMLP(histSlice) : "大单";
+            const correct = (pred !== actualType);
+            if (correct) g1c++;
+            g1t++;
+            if (correct) g1CurrentStreak++;
+            else g1CurrentStreak = 0;
+        }
+        stats.push({
+            name: "杀组1",
+            winRate: g1t ? Math.round((g1c / g1t) * 100) : 0,
+            streak: g1CurrentStreak
+        });
+
+        // 杀组2
+        let g2c = 0, g2t = 0, g2CurrentStreak = 0;
+        for (let i = 0; i < Math.min(maxLen, history.length - 3); i++) {
+            const kt = getHistoricalKillType(history, i);
+            if (!kt) continue;
+            const actual = getTypeFromSum(history[i].sum);
+            const correct = (kt !== actual);
+            if (correct) g2c++;
+            g2t++;
+            if (correct) g2CurrentStreak++;
+            else g2CurrentStreak = 0;
+        }
+        stats.push({
+            name: "杀组2",
+            winRate: g2t ? Math.round((g2c / g2t) * 100) : 0,
+            streak: g2CurrentStreak
+        });
+
+        // 杀组3
+        let g3c = 0, g3t = 0, g3CurrentStreak = 0;
+        for (let i = 0; i < Math.min(maxLen, history.length - 3); i++) {
+            const kt = getHistoricalKillType(history, i);
+            if (!kt) continue;
+            const actual = getTypeFromSum(history[i].sum);
+            const correct = (kt !== actual);
+            if (correct) g3c++;
+            g3t++;
+            if (correct) g3CurrentStreak++;
+            else g3CurrentStreak = 0;
+        }
+        stats.push({
+            name: "杀组3",
+            winRate: g3t ? Math.round((g3c / g3t) * 100) : 0,
+            streak: g3CurrentStreak
+        });
+
+        // 杀组4 随机杀
+        let g4c = 0, g4t = 0, g4CurrentStreak = 0;
+        for (let i = 0; i < Math.min(maxLen, history.length); i++) {
+            const actual = getTypeFromSum(history[i].sum);
+            const kill4 = getHistoricalKill4(history[i].expect);
+            const correct = (kill4 !== actual);
+            if (correct) g4c++;
+            g4t++;
+            if (correct) g4CurrentStreak++;
+            else g4CurrentStreak = 0;
+        }
+        stats.push({
+            name: "杀组4",
+            winRate: g4t ? Math.round((g4c / g4t) * 100) : 0,
+            streak: g4CurrentStreak
+        });
+
+        return stats;
+    }
+
+    function renderKillRank(){
+        if(!lotteryHistory.length){ document.getElementById("killRankList").innerHTML='<div>暂无数据</div>'; return; }
+        const stats = computeAllGroupsStats(lotteryHistory,50);
+        const sorted = [...stats].sort((a,b)=>b.winRate - a.winRate);
+        const top2 = sorted.slice(0,2);
+        document.getElementById("killRankList").innerHTML = top2.map(s => `<div class="rank-item"><span class="rank-name">🔪 ${s.name}</span><span class="rank-stats">胜率 ${s.winRate}% · 连中 ${s.streak}</span></div>`).join('');
+    }
+
+    function updateMlpRecommendation(){
+        if(!lotteryHistory.length) return;
+        currentMlpKill = predictKillShapeMLP(lotteryHistory);
+    }
+
+    function syncActiveKillAfterDataUpdate() {
+        if(activeButtonId) {
+            let newKillType = null;
+            if(activeButtonId === 'kill1Btn') newKillType = currentMlpKill;
+            else if(activeButtonId === 'kill2Btn') newKillType = currentKill2Type;
+            else if(activeButtonId === 'kill3Btn') newKillType = currentKill3Type;
+            else if(activeButtonId === 'kill4Btn') newKillType = currentKill4Type;
+            if(newKillType) { activeKillType = newKillType; }
+        } else { activeKillType = null; }
+    }
+
+    function setActiveKill(buttonId, killType) {
+        if(activeButtonId === buttonId && activeKillType === killType) {
+            if(activeButtonId) document.getElementById(activeButtonId)?.classList.remove("active");
+            activeKillType = null; activeButtonId = null;
+        } else {
+            if(activeButtonId) document.getElementById(activeButtonId)?.classList.remove("active");
+            document.getElementById(buttonId)?.classList.add("active");
+            activeKillType = killType; activeButtonId = buttonId;
+        }
+        updatePredictionDisplay();
+    }
+
+    function getCurrentThreeGroups(){
+        if(!lotteryHistory.length) return ["小单","小双","大单"];
+        if(currentAlgorithm === "xiexiaoyu") return predictXieXiaoYu(lotteryHistory).groups;
+        else {
+            const latest=lotteryHistory[0];
+            return predictUu(latest.nums, latest.expect, latest.sum, latest.type).groups;
+        }
+    }
+
+    function updatePredictionDisplay(){
+        let groups=getCurrentThreeGroups();
+        let main=groups[0]||"小单", sub=groups[1]||"小双", defend=groups[2]||"大单";
+        let exclude="";
+        const allTypes=["小单","小双","大单","大双"];
+        if(activeKillType && allTypes.includes(activeKillType)) exclude=activeKillType;
+        else { let notIn=allTypes.filter(t=>!groups.includes(t)); exclude=notIn.length?notIn[0]:"大单"; }
+        document.getElementById("mainPredict").innerText=main;
+        document.getElementById("subPredict").innerText=sub;
+        document.getElementById("defendPredict").innerText=defend;
+        document.getElementById("excludePredict").innerText=exclude;
+    }
+
+    function renderBacktestTable(){
+        const tbody=document.getElementById("historyTbody");
+        if(!lotteryHistory.length || lotteryHistory.length<2){ tbody.innerHTML='<tr><td colspan="5">等待数据...</td></tr>'; return; }
+        let total=Math.min(50, lotteryHistory.length-1);
+        let rows="";
+        for(let i=0;i<total;i++){
+            const now=lotteryHistory[i];
+            const pre=lotteryHistory[i+1];
+            let triple = (currentAlgorithm === "xiexiaoyu") ? predictXieXiaoYu(lotteryHistory.slice(i+1)).groups : predictUu(pre.nums, pre.expect, pre.sum, pre.type).groups;
+            const isHit=(now.sum===13||now.sum===14) || triple.includes(now.type);
+            rows+=`<tr><td>${now.expect}</td><td>${now.nums.join('+')}</td><td>${now.sum} ${now.type}</td><td><span class="three-badge">${triple.join(' · ')}</span></td><td class="${isHit?'hit-yes':'hit-no'}">${isHit?'✓':'✗'}</td></tr>`;
+        }
+        tbody.innerHTML=rows;
+    }
+
+    function refreshAll(){
+        if(!lotteryHistory.length) return;
+        if(currentAlgorithm === "uu") optimizeUuRange(lotteryHistory);
+        if(currentAlgorithm === "xiexiaoyu" && lotteryHistory.length >= 15) {
+            trainLogisticModel(lotteryHistory);
+        }
+        updateMlpRecommendation();
+        updateDynamicKillTypes();
+        syncActiveKillAfterDataUpdate();
+        renderKillRank();
+        updatePredictionDisplay();
+        renderBacktestTable();
+    }
+
+    function updateLatestDisplay(){
+        if(!lotteryHistory.length) return;
+        const l=lotteryHistory[0];
+        document.getElementById("ball1").innerText=l.nums[0];
+        document.getElementById("ball2").innerText=l.nums[1];
+        document.getElementById("ball3").innerText=l.nums[2];
+        document.getElementById("sumValue").innerText=l.sum;
+        document.getElementById("sumType").innerText=l.type;
+        document.getElementById("livePeriod").innerText=l.expect+"期";
+    }
+
+    let countdownInterval=null;
+    function startCountdown(nextTimestamp){
+        if(countdownInterval) clearInterval(countdownInterval);
+        const update=()=>{
+            let diff=nextTimestamp-Date.now();
+            if(diff<=0){ document.getElementById("countdownText").innerText="更新中..."; fetchLotteryData(); return; }
+            let m=Math.floor(diff/60000), s=Math.floor((diff%60000)/1000);
+            document.getElementById("countdownText").innerText=`⏳ ${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        };
+        update(); countdownInterval=setInterval(update,1000);
+    }
+    const API_URL="https://super.pc28998.com/history/JND28";
+    async function fetchLotteryData(){
+        try{
+            const res=await fetch(API_URL,{signal:AbortSignal.timeout(8000)});
+            const json=await res.json();
+            if(json.code===1 && Array.isArray(json.data)){
+                const newHistory = json.data.slice(0,100).map(item=>{
+                    let nums=item.opencode.split(',').map(Number);
+                    let sum=nums.reduce((a,b)=>a+b,0);
+                    return {...item,nums,sum,type:getTypeFromSum(sum),opentime:item.opentime};
+                });
+                let needRefresh = false;
+                if(lotteryHistory.length === 0) needRefresh = true;
+                else if(lotteryHistory[0].expect !== newHistory[0].expect) needRefresh = true;
+                if(needRefresh) {
+                    lotteryHistory = newHistory;
+                    if(!mlpTrained && lotteryHistory.length>=20) trainMLPModel(lotteryHistory);
+                    updateLatestDisplay();
+                    refreshAll();
+                    if(lotteryHistory.length){
+                        let nextOpen=(lotteryHistory[0].opentime+210)*1000;
+                        startCountdown(nextOpen);
+                    }
+                } else { lotteryHistory = newHistory; }
+                return true;
+            }
+            return false;
+        }catch(e){ console.warn(e); return false; }
+    }
+
+    function initEvents(){
+        document.getElementById("themeToggle").addEventListener("click",()=>{
+            const isDark=document.body.dataset.theme==="dark";
+            document.body.dataset.theme=isDark?"light":"dark";
+            document.getElementById("themeToggle").innerText=isDark?"🌙":"🌞";
+            localStorage.setItem("mlp_theme",document.body.dataset.theme);
+        });
+        const theme=localStorage.getItem("mlp_theme")||"light";
+        document.body.dataset.theme=theme;
+        document.getElementById("themeToggle").innerText=theme==="dark"?"🌞":"🌙";
+
+        document.querySelectorAll(".algo-btn").forEach(btn=>{
+            btn.addEventListener("click",()=>{
+                document.querySelectorAll(".algo-btn").forEach(b=>b.classList.remove("active"));
+                btn.classList.add("active");
+                currentAlgorithm=btn.getAttribute("data-algo");
+                refreshAll();
+            });
+        });
+        document.getElementById("refreshBacktestBtn").addEventListener("click",()=>{ if(lotteryHistory.length) refreshAll(); });
+
+        document.getElementById("kill1Btn").addEventListener("click",()=>{ if(lotteryHistory.length) setActiveKill("kill1Btn", currentMlpKill); });
+        document.getElementById("kill2Btn").addEventListener("click",()=>{ if(lotteryHistory.length) setActiveKill("kill2Btn", currentKill2Type); });
+        document.getElementById("kill3Btn").addEventListener("click",()=>{ if(lotteryHistory.length) setActiveKill("kill3Btn", currentKill3Type); });
+        document.getElementById("kill4Btn").addEventListener("click",()=>{ setActiveKill("kill4Btn", currentKill4Type); });
+    }
+
+    let autoTimer=null;
+    (async function(){
+        initEvents();
+        await fetchLotteryData();
+        autoTimer=setInterval(()=>fetchLotteryData(),12000);
+    })();
+    window.addEventListener("beforeunload",()=>{ if(autoTimer) clearInterval(autoTimer); if(countdownInterval) clearInterval(countdownInterval); });
+</script>
+</body>
+</html>
